@@ -93,12 +93,23 @@ function WorkCard({
             </span>
           ))}
         </div>
-        <button
-          onClick={onView}
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold transition-all hover:gap-2.5"
-        >
-          View project <ArrowRight size={14} />
-        </button>
+        {project.link ? (
+          <a
+            href={project.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold transition-all hover:gap-2.5"
+          >
+            View on {project.link.label} <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        ) : (
+          <button
+            onClick={onView}
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold transition-all hover:gap-2.5"
+          >
+            View project <ArrowRight size={14} />
+          </button>
+        )}
       </div>
     </motion.div>
   );

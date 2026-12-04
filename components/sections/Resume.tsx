@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Briefcase, GraduationCap } from "lucide-react";
-import { resume } from "@/data/profile";
+import { ArrowUpRight, Briefcase, Code2, GraduationCap } from "lucide-react";
+import { resume, type ProjectLink } from "@/data/profile";
 import SectionTitle from "@/components/ui/SectionTitle";
 
 function TimelineBlock({
@@ -34,12 +34,16 @@ function TimelineItem({
   period,
   current,
   points,
+  link,
+  linkTitle = heading,
 }: {
   heading: string;
   sub: string;
   period?: string;
   current?: boolean;
   points: string[];
+  link?: ProjectLink;
+  linkTitle?: string;
 }) {
   return (
     <motion.li
@@ -79,6 +83,17 @@ function TimelineItem({
           </li>
         ))}
       </ul>
+      {link && (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View ${linkTitle} on ${link.label}`}
+          className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-gold hover:underline"
+        >
+          {link.label} <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      )}
     </motion.li>
   );
 }
@@ -136,6 +151,8 @@ export default function Resume() {
             period={job.period}
             current={job.current}
             points={job.points}
+            link={job.link}
+            linkTitle={job.org}
           />
         ))}
       </TimelineBlock>
@@ -147,6 +164,18 @@ export default function Resume() {
             heading={edu.school}
             sub={`${edu.degree} · ${edu.place}`}
             points={edu.points}
+          />
+        ))}
+      </TimelineBlock>
+
+      <TimelineBlock icon={Code2} title="Selected Projects">
+        {resume.projects.map((project) => (
+          <TimelineItem
+            key={project.title}
+            heading={project.title}
+            sub={project.role}
+            points={project.points}
+            link={project.link}
           />
         ))}
       </TimelineBlock>

@@ -70,7 +70,7 @@ export default function Portfolio() {
                   {project.image ? (
                     <Image
                       src={project.image}
-                      alt={project.title}
+                      alt={project.imageAlt ?? project.title}
                       fill
                       sizes="(min-width: 640px) 50vw, 100vw"
                       className="object-cover"
@@ -152,6 +152,16 @@ export default function Portfolio() {
                   </span>
                 ))}
               </div>
+              {selected.link && (
+                <a
+                  href={selected.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 rounded-lg border border-edge bg-raised px-3 py-2 text-sm font-medium text-gold hover:text-ink"
+                >
+                  View on {selected.link.label} <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
             </motion.div>
           </motion.div>
         )}

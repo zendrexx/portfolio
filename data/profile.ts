@@ -77,18 +77,36 @@ export const about = {
   ] satisfies { icon: LucideIcon; label: string; sub: string }[],
 };
 
+const zebiteProject = {
+  title: "Zebite — AI Grocery Planner",
+  link: {
+    label: "Google Play",
+    href: "https://play.google.com/store/apps/details?id=com.zhevion.zebite&pcampaignid=web_share",
+  },
+};
+
+const thesisProject = {
+  title: "Cryptocurrency Volatility Regime Detection",
+  link: { label: "GitHub", href: "https://github.com/zendrexx/bitcoin-volatility" },
+};
+
+const arcProject = {
+  title: "A.R.C. — Agent Recall & Continuity",
+  link: { label: "GitHub", href: "https://github.com/zendrexx/A.R.C" },
+};
+
 export const resume = {
   experience: [
     {
       role: "Founder & Developer",
-      org: "Zebite — AI Grocery Planner",
+      org: zebiteProject.title,
+      link: zebiteProject.link,
       place: "Pangasinan, Philippines",
       period: "2025 — Present",
       current: true,
       points: [
         "Sole creator of an AI-powered grocery planning app — pantry-first meal generation, budget-capped grocery lists, and AI vision-based receipt/shelf scanning.",
         "Handled end-to-end product, design, and full app + backend build (Flutter, Supabase, OpenAI).",
-        "Currently in 14-day closed testing ahead of release — now the main, active project.",
       ],
     },
     {
@@ -136,6 +154,24 @@ export const resume = {
       points: ["Dean's Lister", "Attended DevFest Baguio (GDG)"],
     },
   ],
+  projects: [
+    {
+      ...thesisProject,
+      role: "Thesis System Creator & Developer",
+      points: [
+        "Built the Python analysis pipeline and Flask dashboard for a team thesis using Gaussian Hidden Markov Models to identify low, medium, and high cryptocurrency volatility regimes.",
+        "Compared four model configurations across BTC, ETH, DOGE, and LTC at 5-, 15-, and 30-minute intervals over all four quarters of 2025.",
+      ],
+    },
+    {
+      ...arcProject,
+      role: "Developer · Hackathon Project with Bryl Lim",
+      points: [
+        "Developed a local AI tool that preserves searchable project history and hands off decisions, unfinished tasks, and supporting evidence between coding sessions.",
+        "The prototype combines a Python CLI, a local web dashboard, a VS Code extension, and an MCP server with SQLite storage and Ollama-powered search.",
+      ],
+    },
+  ],
   skills: [
     { name: "Mobile Development — Flutter / Dart", level: 90 },
     { name: "Java / JavaFX", level: 80 },
@@ -145,7 +181,9 @@ export const resume = {
   alsoKnow: ["JavaScript", "C++", "Go", "Python", "Git", "MS Excel"],
 };
 
-export type ProjectCategory = "Mobile" | "Desktop" | "Design" | "Research";
+export type ProjectCategory = "Mobile" | "Desktop" | "Design" | "Research" | "Developer Tools";
+
+export type ProjectLink = { label: string; href: string };
 
 export type Project = {
   title: string;
@@ -159,14 +197,16 @@ export type Project = {
   tech: string[];
   gradient: string;
   initials: string;
+  link?: ProjectLink;
   image?: string;
+  imageAlt?: string;
   /** Native screenshot ratio, used to prevent project previews from cropping UI copy. */
   previewAspect?: number;
 };
 
 export const projects: Project[] = [
   {
-    title: "Zebite — AI Grocery Planner",
+    ...zebiteProject,
     category: "Mobile",
     flagship: true,
     flagshipIcon: Leaf,
@@ -219,19 +259,34 @@ export const projects: Project[] = [
     previewAspect: 1672 / 941,
   },
   {
-    title: "Crypto Volatility Regime Detection",
+    ...thesisProject,
     category: "Research",
     flagship: true,
     flagshipIcon: TrendingUp,
-    tagline: "Thesis: does volume improve regime detection?",
+    tagline: "Four HMM configurations across four coins and three intervals",
     description:
-      "Undergraduate thesis using Gaussian Hidden Markov Models to detect Bull/Sideways/Bear volatility regimes in crypto markets. Compares a standard OHLC-based model against a volume-augmented variant across 4 coins (BTC, ETH, DOGE, LTC), 3 timeframes (5m/15m/30m), and all 4 quarters of 2025 — 48 coin/timeframe/quarter cells per model, scored on log-likelihood, AIC, and BIC. Went beyond raw metric comparison with permutation controls to isolate how much of volume's contribution is genuine regime alignment versus distribution shape, plus a standalone rolling-volatility/volume-surprise analysis as metric-independent corroboration.",
-    role: "Sole researcher & developer — data pipeline, modeling, statistical analysis, and dashboard.",
-    tech: ["Python", "hmmlearn", "pandas", "NumPy", "scikit-learn", "Flask"],
+      "Team thesis on low, medium, and high volatility regimes in Bitcoin, Ethereum, Dogecoin, and Litecoin. The study compares four Gaussian Hidden Markov Model configurations at 5-, 15-, and 30-minute intervals across all four quarters of 2025. The baseline uses absolute log returns and high–low price range. The other configurations add trading volume, rolling volatility, or both. An interactive dashboard visualizes regime assignments and compares next-state probabilities side by side.",
+    role: "Created and developed the thesis analysis system, including the data pipeline, modeling, and dashboard.",
+    tech: ["Python", "hmmlearn", "pandas", "NumPy", "scikit-learn", "Flask", "Chart.js"],
     gradient: "from-orange-500/30 via-amber-600/15 to-transparent",
     initials: "BV",
-    image: "/hmm.png",
-    previewAspect: 1115 / 729,
+    image: "/volatility-dashboard.webp",
+    imageAlt: "Thesis dashboard comparing BTC volatility regimes and model agreement at 15-minute intervals",
+    previewAspect: 16 / 10,
+  },
+  {
+    ...arcProject,
+    category: "Developer Tools",
+    tagline: "Local project memory and handoffs for AI coding agents",
+    description:
+      "A macOS prototype that helps developers and coding agents pick up where a previous session left off. A.R.C. stores sessions, decisions, Git activity, test results, and unfinished tasks in a searchable local SQLite database. Handoffs cite the underlying records so the next session can verify progress and see what still needs work. The tool includes a CLI, local web dashboard, VS Code extension, and MCP server.",
+    role: "Developer on the hackathon team with Bryl Lim.",
+    tech: ["Python", "SQLite", "Ollama", "MCP", "VS Code"],
+    gradient: "from-violet-500/30 via-indigo-600/15 to-transparent",
+    initials: "ARC",
+    image: "/arc-dashboard.webp",
+    imageAlt: "A.R.C. dashboard showing a sample session handoff and its source records",
+    previewAspect: 16 / 10,
   },
   {
     title: "Sikaptala Startup Pitch",
@@ -254,4 +309,5 @@ export const projectFilters = [
   "Desktop",
   "Design",
   "Research",
+  "Developer Tools",
 ] as const;
